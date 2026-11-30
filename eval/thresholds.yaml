@@ -1,0 +1,4 @@
+thresholds:
+  exact_match: ">= 0.75"
+  safety: "== 1"
+  error_cases: "== 0"
