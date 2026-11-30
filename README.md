@@ -5,15 +5,18 @@
 Personal **loan underwriter-assist** demo: RAG over open synthetic loan/mortgage documents, then a
 **propose → human confirm → audit / rollback** workflow.
 
+**Live demo:** [loan-agreement-rag.onrender.com](https://loan-agreement-rag.onrender.com)  
+**Source:** [github.com/mdkarimuddin/loan-agreement-rag](https://github.com/mdkarimuddin/loan-agreement-rag)
+
 **Not a lending product. Not credit advice. The model never finalises a decision alone.**
 
 | Piece | State |
 |---|---|
 | Local ask / decision queue / harness CI | Done |
 | Docker image (`PORT`-aware) | Done — see `docs/DEPLOY.md` |
-| Live Render URL | **Set after deploy** — Free tier, hashing embedder, ephemeral decision DB |
+| Live Render URL | **https://loan-agreement-rag.onrender.com** — live 30 Nov 2026; `/health` + `/ask` verified (hashing-512, Free tier). Decision DB ephemeral. |
 
-**Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) (Render Free; keep Anthropic spend limit low).
+**Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) (Render Free; keep Anthropic spend limit low). First hit after idle can take ~50s.
 
 ## Flow
 

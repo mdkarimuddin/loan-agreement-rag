@@ -1,7 +1,7 @@
 # Deploy on Render (loan underwriter-assist demo)
 
 **Repo:** https://github.com/mdkarimuddin/loan-agreement-rag  
-**Host:** [Render](https://render.com) Free Web Service (Docker).  
+**Live:** https://loan-agreement-rag.onrender.com (Free Web Service, Docker) — live 30 Nov 2026.  
 **Rahti:** overkill for this hashing+SQLite demo; use later for ST/vLLM.
 
 ## Memory

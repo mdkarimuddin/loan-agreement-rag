@@ -28,6 +28,7 @@ A human must confirm. Nothing is disbursed. Not credit advice.</div>
 <h2>Pending proposals (human review)</h2>
 <div id="queue"></div>
 <footer>Corpus: Gretel synthetic finance (Apache-2.0) + demo policy.
+Live: <a href="https://loan-agreement-rag.onrender.com">loan-agreement-rag.onrender.com</a> ·
 <a href="https://github.com/mdkarimuddin/loan-agreement-rag">Source</a></footer>
 <script>
 async function loadQueue(){
@@ -88,7 +89,7 @@ class AskResponse(BaseModel):
 def create_app(get_pipeline: Callable[[], Pipeline]) -> FastAPI:
     app = FastAPI(title="loan-agreement-rag", version="0.2.0")
 
-    @app.get("/", response_class=HTMLResponse)
+    @app.api_route("/", methods=["GET", "HEAD"], response_class=HTMLResponse)
     def home() -> str:
         return PAGE
 
