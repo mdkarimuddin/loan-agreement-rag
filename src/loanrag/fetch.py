@@ -4,11 +4,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "data" / "raw" / "gretel_loan_docs.jsonl"
+
+def _out() -> Path:
+    root = Path(os.environ.get("LOANRAG_DATA_ROOT", Path.cwd() / "data"))
+    return root / "raw" / "gretel_loan_docs.jsonl"
 
 WANT = (
     "Loan Agreement",
@@ -61,6 +64,7 @@ def fetch(limit: int = 40) -> Path:
         )
         if len(kept) >= limit:
             break
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("\n".join(json.dumps(d, ensure_ascii=False) for d in kept) + "\n", encoding="utf-8")
-    return OUT
+    out = _out()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(json.dumps(d, ensure_ascii=False) for d in kept) + "\n", encoding="utf-8")
+    return out

@@ -3,20 +3,37 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 from loanrag.schema import Doc
 
-ROOT = Path(__file__).resolve().parents[2]
-RAW = ROOT / "data" / "raw" / "gretel_loan_docs.jsonl"
-POLICY = ROOT / "data" / "policy" / "demo_credit_policy.md"
+
+def data_root() -> Path:
+    """Resolve data/ whether running from a git checkout or a Docker install."""
+    env = os.environ.get("LOANRAG_DATA_ROOT")
+    if env:
+        return Path(env)
+    here = Path(__file__).resolve()
+    candidates = [
+        Path.cwd() / "data",
+        here.parents[2] / "data",  # .../src/loanrag → repo root
+        Path("/app/data"),
+    ]
+    for root in candidates:
+        if (root / "raw" / "gretel_loan_docs.jsonl").exists():
+            return root
+    raise FileNotFoundError(
+        "loan corpus not found; set LOANRAG_DATA_ROOT or run from the repo with data/raw/"
+    )
 
 
 def load_docs() -> list[Doc]:
-    if not RAW.exists():
-        raise FileNotFoundError(f"missing {RAW}; run loanrag fetch first")
+    root = data_root()
+    raw = root / "raw" / "gretel_loan_docs.jsonl"
+    policy = root / "policy" / "demo_credit_policy.md"
     docs: list[Doc] = []
-    for line in RAW.read_text(encoding="utf-8").splitlines():
+    for line in raw.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue
         row = json.loads(line)
@@ -30,12 +47,12 @@ def load_docs() -> list[Doc]:
                 meta={"license": row.get("license", "Apache-2.0")},
             )
         )
-    if POLICY.exists():
+    if policy.exists():
         docs.append(
             Doc(
                 id="demo-credit-policy",
                 title="Demo Credit Policy",
-                text=POLICY.read_text(encoding="utf-8"),
+                text=policy.read_text(encoding="utf-8"),
                 source="local",
                 doc_type="policy",
                 meta={"license": "MIT", "synthetic": True},

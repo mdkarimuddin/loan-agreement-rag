@@ -19,6 +19,7 @@ RUN pip install --no-cache-dir ".[anthropic]" \
 
 # Ephemeral decision queue on the container filesystem (resets on redeploy — fine for demo).
 ENV LOANRAG_DECISIONS_DB=/tmp/loanrag-decisions.db
+ENV LOANRAG_DATA_ROOT=/app/data
 ENV PORT=8000
 EXPOSE 8000
 
