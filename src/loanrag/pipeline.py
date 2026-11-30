@@ -36,6 +36,18 @@ class Pipeline:
         ans = ask_llm(self.llm, question, chunks)
         ans.sources = doc_ids(self.index.chunks, [i for i, _ in hits])
         if with_decision and not ans.abstained:
-            ans.decision_draft = draft_decision(self.llm, question, chunks)
+            draft = draft_decision(self.llm, question, chunks)
+            # Persist as pending only — humans must approve/reject via CLI or API.
+            from loanrag import decisions
+
+            stored = decisions.propose(
+                question=question,
+                recommendation=draft["recommendation"],
+                rationale=draft["rationale"],
+                cited=draft.get("cited") or ans.cited,
+                sources=ans.sources,
+                actor="agent",
+            )
+            ans.decision_draft = stored
         ans.latency_ms = (time.perf_counter() - t0) * 1000
         return ans

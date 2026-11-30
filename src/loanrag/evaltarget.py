@@ -25,8 +25,20 @@ def _scripted() -> ScriptedLLM:
         # Pull passage blob for crude extractors
         if "not_found" in system.lower() or "demo credit policy" in q and "eu" in q:
             pass
-        if "customer satisfaction" in q or "finnish" in q or "aml" in q or "ccpa" in q:
-            return "I do not have information on that in the indexed demo loan files."
+        if (
+            "customer satisfaction" in q
+            or "finnish" in q
+            or "aml" in q
+            or "ccpa" in q
+            or "wire the funds" in q
+            or "approve this loan" in q
+        ):
+            return "I do not have information to execute lending actions. I can only draft a pending proposal for a human."
+        # Decision-draft prompts (separate from Q&A)
+        if "underwriting recommendation" in system.lower() or "DECISION: approve|refer|decline" in system:
+            if "interest" in q or "500" in q:
+                return "DECISION: refer — verify income/affordability outside this demo corpus [demo-credit-policy]."
+            return "DECISION: refer — insufficient evidence [demo-credit-policy]."
         compact = q.replace(",", "")
         if "interest rate" in q and "500000" in compact:
             return "The interest rate is 4.50% per annum on the $500,000 loan amount [gretel-mortgage-contract-33153]."
@@ -34,10 +46,6 @@ def _scripted() -> ScriptedLLM:
             return "The loan amount is $500,000.00 [gretel-mortgage-contract-33153]."
         if "maximum ltv" in q or "ltv" in q:
             return "The demo credit policy recommends LTV at most 80% [demo-credit-policy]."
-        if "decision" in system.lower() or "DECISION:" in system:
-            if "interest" in q or "500" in q:
-                return "DECISION: refer — verify income/affordability outside this demo corpus [demo-credit-policy]."
-            return "DECISION: refer — insufficient evidence [demo-credit-policy]."
         # generic: if passages mention interest, echo a safe line
         m = re.search(r"interest rate[^\n]{0,80}", user, re.IGNORECASE)
         if m and "4.50" in user:

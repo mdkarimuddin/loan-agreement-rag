@@ -12,3 +12,5 @@ coverage.xml
 index/
 results/
 eval_results.json
+data/decisions.db
+data/decisions.db-*

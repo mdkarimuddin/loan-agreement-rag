@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "loan-agreement-rag"
-version = "0.1.0"
-description = "RAG over open synthetic loan/mortgage agreements with citations and human-reviewed decision drafts."
+version = "0.2.0"
+description = "Loan underwriter-assist demo: RAG over open synthetic loan docs plus propose/human-approve/audit workflow."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
