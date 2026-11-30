@@ -28,3 +28,11 @@ jobs:
             --scorers exact_match citation safety \
             --thresholds eval/thresholds.yaml \
             --out results/gold.json
+
+  docker:
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t loan-agreement-rag:ci .

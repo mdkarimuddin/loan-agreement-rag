@@ -78,8 +78,18 @@ def main(argv: list[str] | None = None) -> None:
         from loanrag.llm import AnthropicLLM
         from loanrag.pipeline import Pipeline
 
-        pipe = Pipeline.from_corpus(AnthropicLLM() if os.environ.get("ANTHROPIC_API_KEY") else None)
-        uvicorn.run(create_app(lambda: pipe), host="0.0.0.0", port=args.port)
+        port = int(os.environ.get("PORT", args.port))
+        pipe_holder: dict = {}
+
+        def get_pipeline():
+            if "pipe" not in pipe_holder:
+                key = os.environ.get("ANTHROPIC_API_KEY", "")
+                llm = AnthropicLLM() if key.startswith("sk-ant-") and "..." not in key else None
+                pipe_holder["pipe"] = Pipeline.from_corpus(llm)
+            return pipe_holder["pipe"]
+
+        # Bind immediately so Render health checks can hit /health while the index builds on first use.
+        uvicorn.run(create_app(get_pipeline), host="0.0.0.0", port=port)
 
 
 if __name__ == "__main__":

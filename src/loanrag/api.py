@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections.abc import Callable
 
 from fastapi import FastAPI, HTTPException
@@ -97,11 +98,14 @@ def create_app(get_pipeline: Callable[[], Pipeline]) -> FastAPI:
             p = get_pipeline()
         except Exception as exc:
             raise HTTPException(503, f"pipeline unavailable: {type(exc).__name__}") from exc
+        key = os.environ.get("ANTHROPIC_API_KEY", "")
+        key_ok = bool(key) and key.startswith("sk-ant-") and "..." not in key and len(key) > 40
         return {
             "status": "ok",
             "chunks": len(p.index.chunks),
             "embedder": p.index.meta.get("embedder"),
             "llm_ready": p.llm is not None,
+            "llm_key_set": key_ok,
             "decision_counts": decisions.count_by_status(),
         }
 

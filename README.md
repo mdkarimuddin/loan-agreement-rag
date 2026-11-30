@@ -7,6 +7,14 @@ Personal **loan underwriter-assist** demo: RAG over open synthetic loan/mortgage
 
 **Not a lending product. Not credit advice. The model never finalises a decision alone.**
 
+| Piece | State |
+|---|---|
+| Local ask / decision queue / harness CI | Done |
+| Docker image (`PORT`-aware) | Done — see `docs/DEPLOY.md` |
+| Live Render URL | **Set after deploy** — Free tier, hashing embedder, ephemeral decision DB |
+
+**Deploy:** [docs/DEPLOY.md](docs/DEPLOY.md) (Render Free; keep Anthropic spend limit low).
+
 ## Flow
 
 ```
@@ -63,6 +71,7 @@ Decisions DB defaults to `data/decisions.db` (gitignored). Override with `LOANRA
 - Hashing embedder for CI/laptop  
 - Tiny gold set; expand before claiming robustness  
 - Human “approve” only labels the demo record — **not** a real credit decision engine  
+- Render Free: cold start + decision queue resets on redeploy  
 
 ## Layout
 
